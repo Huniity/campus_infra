@@ -1,0 +1,23 @@
+
+
+# https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cosmosdb_account
+resource "azurerm_cosmosdb_account" "this" {
+  name                = var.name
+  location            = var.location
+  resource_group_name = var.resource_group_name
+  offer_type          = "Standard"
+  kind                = "GlobalDocumentDB"
+
+  capabilities {
+    name = "EnableServerless"
+  }
+
+  consistency_policy {
+    consistency_level = "Session"
+  }
+
+  geo_location {
+    location          = var.location
+    failover_priority = 0
+  }
+}
