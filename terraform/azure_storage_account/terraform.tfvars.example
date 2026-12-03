@@ -1,0 +1,4 @@
+
+
+tenant_id           = "example-azure-tenant-id"
+subscription_id     = "example-azure-subscription-id"
