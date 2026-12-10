@@ -15,3 +15,9 @@ variable "resource_group_name" {
   description = "The name of the resource group in which to create the Cosmos DB account."
   type        = string
 }
+
+variable "suffix" {
+  description = "Suffix for the Cosmos DB account name."
+  type        = string
+  default     = "ad27"
+}
