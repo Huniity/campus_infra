@@ -21,3 +21,29 @@ resource "azurerm_cosmosdb_account" "this" {
     failover_priority = 0
   }
 }
+
+resource "azurerm_cosmosdb_sql_database" "device" {
+  name = "CampusLoanAppDeviceDB"
+  resource_group_name = var.resource_group_name
+  account_name = azurerm_cosmosdb_account.this.name
+}
+
+resource "azurerm_cosmosdb_sql_container" "device_model" {
+  name                = "device_models_container"
+  resource_group_name = var.resource_group_name
+  account_name        = azurerm_cosmosdb_account.this.name
+  database_name       = azurerm_cosmosdb_sql_database.device.name
+
+  partition_key_paths   = ["/model"]
+  partition_key_version = 2
+}
+
+resource "azurerm_cosmosdb_sql_container" "device_unit" {
+  name                = "device_units_container"
+  resource_group_name = var.resource_group_name
+  account_name        = azurerm_cosmosdb_account.this.name
+  database_name       = azurerm_cosmosdb_sql_database.device.name
+
+  partition_key_paths   = ["/unit"]
+  partition_key_version = 2
+}
