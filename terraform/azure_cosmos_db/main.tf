@@ -34,7 +34,7 @@ resource "azurerm_cosmosdb_sql_container" "device_model" {
   account_name        = azurerm_cosmosdb_account.this.name
   database_name       = azurerm_cosmosdb_sql_database.device.name
 
-  partition_key_paths   = ["/model"]
+  partition_key_paths   = ["/id"]
   partition_key_version = 2
 }
 
@@ -44,6 +44,6 @@ resource "azurerm_cosmosdb_sql_container" "device_unit" {
   account_name        = azurerm_cosmosdb_account.this.name
   database_name       = azurerm_cosmosdb_sql_database.device.name
 
-  partition_key_paths   = ["/unit"]
+  partition_key_paths   = ["/model_id"]
   partition_key_version = 2
 }
