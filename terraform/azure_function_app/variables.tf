@@ -40,3 +40,10 @@ variable "app_insights_connection_string" {
   default   = null
   sensitive = true
 }
+
+variable "app_settings" {
+  description = "Environment variables for the Function App"
+  type        = map(string)
+  default     = {}
+  sensitive   = true
+}

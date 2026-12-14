@@ -26,8 +26,8 @@ resource "azurerm_function_app_flex_consumption" "this" {
   location            = var.location
   service_plan_id     = azurerm_service_plan.this.id
 
-  storage_container_type = "blobContainer"
-  storage_container_endpoint = "${data.azurerm_storage_account.this.primary_blob_endpoint}${azurerm_storage_container.deployment.name}"
+  storage_container_type      = "blobContainer"
+  storage_container_endpoint  = "${data.azurerm_storage_account.this.primary_blob_endpoint}${azurerm_storage_container.deployment.name}"
   storage_authentication_type = "StorageAccountConnectionString"
   storage_access_key          = data.azurerm_storage_account.this.primary_access_key
 
@@ -36,11 +36,15 @@ resource "azurerm_function_app_flex_consumption" "this" {
   instance_memory_in_mb  = 512
   maximum_instance_count = 1
 
-  https_only          = true
+  https_only = true
 
-  app_settings = var.app_insights_connection_string == null ? {} : {
-    APPLICATIONINSIGHTS_CONNECTION_STRING = var.app_insights_connection_string
-  }
+
+  app_settings = merge(
+    var.app_settings,
+    var.app_insights_connection_string == null ? {} : {
+      APPLICATIONINSIGHTS_CONNECTION_STRING = var.app_insights_connection_string
+    }
+  )
 
   site_config {}
 }
