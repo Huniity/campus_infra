@@ -1,44 +1,36 @@
 
 
 module "resource_group" {
-  source = "../azure_ressource_group"
+  source = "../../azure_ressource_group"
 
-  name        = "campus-loans-prod-rg"
+  name        = "campus-loans-dev-rg"
   location    = var.location
-  environment = "prod"
-  description = "Resource group for prod environment"
+  environment = "dev"
+  description = "Resource group for dev environment"
 }
 
 
 module "cosmos_db" {
-  source = "../azure_cosmos_db"
+  source = "../../azure_cosmos_db"
 
-  name                = "campus-prod-cosmos-db"
+  name                = "campus-dev-cosmos-db"
   location            = var.cosmos_db_location
   resource_group_name = module.resource_group.name
 }
 
 module "function_storage" {
-  source = "../azure_function_storage"
+  source = "../../azure_function_storage"
 
-  name                = "campusloansprod"
+  name                = "campusloansdev"
   resource_group_name = module.resource_group.name
   location            = var.location
 }
 
-
-module "app_insights" {
-  source = "../azure_app_insights"
-
-  name                = "campus-loans-prod"
-  location            = var.location
-  resource_group_name = module.resource_group.name
-}
 
 module "device_function_app" {
-  source = "../azure_function_app"
+  source = "../../azure_function_app"
 
-  name                = "campus-prod-device-func"
+  name                = "campus-dev-device-func"
   resource_group_name = module.resource_group.name
   location            = var.location
 
@@ -47,7 +39,6 @@ module "device_function_app" {
 
   python_version = "3.15"
 
-  app_insights_connection_string = module.app_insights.connection_string
 
   app_settings = {
     COSMOS_ENDPOINT = module.cosmos_db.endpoint
@@ -60,16 +51,16 @@ module "device_function_app" {
 }
 
 module "event_grid" {
-  source = "../azure_event_grid"
+  source = "../../azure_event_grid"
 
-  name                = "campus-loans-prod-events"
+  name                = "campus-loans-dev-events"
   location            = var.location
   resource_group_name = module.resource_group.name
 }
 
 
 module "static_app" {
-  source = "../azure_storage_static_web_app"
+  source = "../../azure_storage_static_web_app"
 
   storage_account_id = module.function_storage.id
 }

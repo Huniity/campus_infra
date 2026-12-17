@@ -1,7 +1,7 @@
 
 
 module "resource_group" {
-  source = "../azure_ressource_group"
+  source = "../../azure_ressource_group"
 
   name        = "campus-loans-tests-rg"
   location    = var.location
@@ -11,7 +11,7 @@ module "resource_group" {
 
 
 module "cosmos_db" {
-  source = "../azure_cosmos_db"
+  source = "../../azure_cosmos_db"
 
   name                = "campus-tests-cosmos-db"
   location            = var.cosmos_db_location
@@ -20,7 +20,7 @@ module "cosmos_db" {
 
 
 module "function_storage" {
-  source = "../azure_function_storage"
+  source = "../../azure_function_storage"
 
   name                = "campusloanstests"
   resource_group_name = module.resource_group.name
@@ -29,7 +29,7 @@ module "function_storage" {
 
 
 module "device_function_app" {
-  source = "../azure_function_app"
+  source = "../../azure_function_app"
 
   name                = "campus-tests-device-func"
   resource_group_name = module.resource_group.name
@@ -52,7 +52,7 @@ module "device_function_app" {
 }
 
 module "event_grid" {
-  source = "../azure_event_grid"
+  source = "../../azure_event_grid"
 
   name                = "campus-loans-tests-events"
   location            = var.location
@@ -61,7 +61,7 @@ module "event_grid" {
 
 
 module "static_app" {
-  source = "../azure_storage_static_web_app"
+  source = "../../azure_storage_static_web_app"
 
   storage_account_id = module.function_storage.id
 }
