@@ -44,8 +44,8 @@ module "device_function_app" {
     COSMOS_ENDPOINT = module.cosmos_db.endpoint
     COSMOS_KEY      = module.cosmos_db.primary_key
     COSMOS_DATABASE = "CampusLoanAppDeviceDB"
-    AUTH0_DOMAIN   = "teu-tenant.eu.auth0.com"
-    AUTH0_AUDIENCE = "https://api.campus-loans.local"
+    AUTH0_DOMAIN    = "dev-6jn77sh2mrm2t2mh.us.auth0.com"
+    AUTH0_AUDIENCE  = "https://api.campus-loans.local"
   }
 
 }
