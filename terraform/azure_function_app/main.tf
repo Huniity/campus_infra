@@ -34,7 +34,7 @@ resource "azurerm_function_app_flex_consumption" "this" {
   runtime_name           = "python"
   runtime_version        = var.python_version
   instance_memory_in_mb  = 512
-  maximum_instance_count = 1
+  maximum_instance_count = 40
 
   https_only = true
 
